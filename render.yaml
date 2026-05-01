@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pothole-detection-studio
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: YOLO_MODEL_PATH
+        value: models/yolo_best.pt
+      - key: DCNN_MODEL_PATH
+        value: models/dcnn_resnet18_finetuned.pth
